@@ -1,0 +1,23 @@
+{
+  // Configuración de Cloudflare. El botón «Deploy to Cloudflare» lee este
+  // archivo, crea la base de datos D1 en la cuenta de cada negocio y sustituye
+  // el database_id de ejemplo por el de su propia base de datos.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tpv-generico",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tpv-generico",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

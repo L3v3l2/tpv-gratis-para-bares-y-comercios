@@ -1,0 +1,92 @@
+CREATE TABLE business (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  tpv_slots INTEGER NOT NULL DEFAULT 1,
+  owner_slots INTEGER NOT NULL DEFAULT 1,
+  owner_pin_hash TEXT NOT NULL,
+  tpv_code_hash TEXT NOT NULL,
+  cash_fund_cents INTEGER NOT NULL DEFAULT 0,
+  vat_rate INTEGER NOT NULL DEFAULT 10,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE devices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  role TEXT NOT NULL,
+  name TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_seen_at INTEGER NOT NULL
+);
+
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'General',
+  price_cents INTEGER NOT NULL DEFAULT 0,
+  cost_cents INTEGER,
+  stock INTEGER NOT NULL DEFAULT 0,
+  low_stock INTEGER NOT NULL DEFAULT 5,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE tables (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  out_of_service INTEGER NOT NULL DEFAULT 0,
+  sort INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE table_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  table_id INTEGER NOT NULL,
+  product_id INTEGER,
+  name TEXT NOT NULL,
+  price_cents INTEGER NOT NULL,
+  cost_cents INTEGER,
+  qty INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE sales (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  device_name TEXT NOT NULL DEFAULT '',
+  table_name TEXT,
+  payment TEXT NOT NULL,
+  total_cents INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'ok',
+  client_key TEXT NOT NULL UNIQUE,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE sale_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sale_id INTEGER NOT NULL,
+  product_id INTEGER,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'General',
+  price_cents INTEGER NOT NULL,
+  cost_cents INTEGER,
+  qty INTEGER NOT NULL,
+  returned_qty INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE cash_movements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL,
+  expected_cents INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  device_name TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE expenses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL,
+  monthly INTEGER NOT NULL DEFAULT 1,
+  month_key TEXT,
+  created_at INTEGER NOT NULL
+);
