@@ -1,4 +1,4 @@
-# TPV genérico
+# TPV gratis para bares y comercios
 
 Terminal punto de venta **gratuito y de código abierto** para bares y
 comercios, pensado para usarse desde el móvil, una tablet o el ordenador.
@@ -6,7 +6,7 @@ Sin cuotas y sin administrador externo: cada negocio publica **su propia
 copia** con su propio enlace y su propia base de datos, y lo gestiona todo
 desde la vista de dueño.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/L3v3l2/tpv-generico)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/L3v3l2/tpv-gratis-para-bares-y-comercios)
 
 ## Qué hace
 
@@ -34,7 +34,7 @@ enlace, compartirían ventas y caja. Por eso cada negocio despliega su copia:
    [Cloudflare](https://www.cloudflare.com), si no las tienes.
 2. Pulsa el botón **Deploy to Cloudflare** de arriba. Cloudflare copia este
    programa a tu GitHub, crea tu base de datos y lo publica con tu propio
-   enlace (algo como `tpv-generico.tu-cuenta.workers.dev`).
+   enlace (algo como `tpv-gratis-para-bares-y-comercios.tu-cuenta.workers.dev`).
 3. Abre tu enlace enseguida y completa el asistente inicial: nombre del
    negocio, cuántos TPV y cuántos dueños sois, tu PIN de dueño y el código
    del TPV (ambos de 6 dígitos y distintos). Ese aparato queda como primer
